@@ -7,6 +7,7 @@ The repository contains:
 - `ElyziumaToken` - fixed-supply ERC-20 (`ELYZ`, 18 decimals, 34.33M cap).
 - `ElyziumaClaim` - two-pool claim contract: 10,000 ELYZ per NFT (free) and 1,000 ELYZ once per wallet with an owner-set HYPE fee.
 - `ElyziumaNFT` - the 2,222-piece ERC-721A collection on Elysium, with an on-chain public mint phase.
+- `ElyziumaStaking` - NFT escrow with owner-set lock periods, live on Elysium mainnet at `0xE9c452cf4dbE0E2E7288F242027BA3DB1fd86fb2`. The source here compiles to the deployed bytecode.
 - A Next.js 16 / React 19 frontend with RainbowKit, wagmi, and viem.
 - Server routes for cross-chain eligibility checks, claim authorizations, contract inspection, and launchpad settings.
 - A single admin console at `/admin` covering the claim, launchpad, collection, and ownership settings.

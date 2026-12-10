@@ -17,12 +17,13 @@ remappings = [
 ]
 
 # Elysium runs stock ArbOS, so deployed bytecode must not rely on Cancun
-# opcodes. The nft and claim profiles compile with "paris" to remove PUSH0,
+# opcodes. The nft, claim and staking profiles compile with "paris" to remove PUSH0,
 # MCOPY, TSTORE and TLOAD from the output.
 #
 # Usage:
 #   FOUNDRY_PROFILE=nft forge build
 #   FOUNDRY_PROFILE=claim forge build
+#   FOUNDRY_PROFILE=staking forge build
 #   FOUNDRY_PROFILE=claim forge script script/Deploy.s.sol ...
 [profile.nft]
 evm_version = "paris"
@@ -37,6 +38,13 @@ evm_version = "paris"
 out = "out-claim"
 cache_path = "cache-claim"
 skip = ["test/ElyziumaNFT.t.sol", "script/DeployNFT.s.sol"]
+
+# The live staking contract was built with these settings.
+[profile.staking]
+evm_version = "paris"
+out = "out-staking"
+cache_path = "cache-staking"
+skip = ["test/**", "script/**"]
 
 [fuzz]
 runs = 256

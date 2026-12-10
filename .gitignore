@@ -35,6 +35,8 @@
 /contracts/cache-nft/
 /contracts/out-claim/
 /contracts/cache-claim/
+/contracts/out-staking/
+/contracts/cache-staking/
 /contracts/broadcast/
 /contracts/lib/forge-std/
 
