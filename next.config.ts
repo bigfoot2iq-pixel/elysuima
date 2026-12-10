@@ -23,8 +23,7 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
   },
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Keep Cache Components off: with it on, pages hang on the Workers runtime.
   turbopack: {
     root: process.cwd(),
     rules: {

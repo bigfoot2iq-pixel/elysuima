@@ -30,6 +30,7 @@ import {
 } from "@/lib/config";
 import { shortAddress } from "@/lib/format";
 import { stakingAbi } from "@/lib/staking/abis";
+import { formatDuration, formatInteger } from "@/lib/staking/format";
 import {
   useStakingData,
   type StakingTier,
@@ -49,18 +50,9 @@ import {
 } from "./admin-ui";
 import { sameAddress, txError } from "./admin-utils";
 import { ReturnStakedNftForm } from "./return-staked-nft-form";
-import {
-  formatStakingDuration,
-  StakingPeriodsPanel,
-} from "./staking-periods";
+import { StakingPeriodsPanel } from "./staking-periods";
 
 const stakingChain = getElysiumChain(STAKING_CHAIN_ID);
-
-function formatInteger(value: bigint | undefined) {
-  return value === undefined
-    ? "—"
-    : new Intl.NumberFormat("en-US").format(value);
-}
 
 export function StakingSection({ address }: { address?: Address }) {
   const { chainId } = useAccount();
@@ -297,7 +289,7 @@ export function StakingSection({ address }: { address?: Address }) {
                 />
                 <KeyValueRow
                   label="Lock range"
-                  value={`${formatStakingDuration(staking.limits.minDuration)} – ${formatStakingDuration(staking.limits.maxDuration)}`}
+                  value={`${formatDuration(staking.limits.minDuration)} – ${formatDuration(staking.limits.maxDuration)}`}
                 />
                 <KeyValueRow
                   label="Max periods"

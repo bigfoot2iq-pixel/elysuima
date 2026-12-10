@@ -14,7 +14,7 @@ export const ELYSIUM_CHAIN_IDS = [99801, 99901] as const;
 export type ElysiumChainId = (typeof ELYSIUM_CHAIN_IDS)[number];
 
 /** Network the app falls back to when `NEXT_PUBLIC_ELYSIUM_CHAIN_ID` is unset. */
-export const DEFAULT_ELYSIUM_CHAIN_ID: ElysiumChainId = 99801;
+export const DEFAULT_ELYSIUM_CHAIN_ID: ElysiumChainId = 99901;
 
 export type ElysiumChainInfo = {
   id: ElysiumChainId;

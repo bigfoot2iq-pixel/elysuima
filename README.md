@@ -327,7 +327,7 @@ npm run cf:preview  # build and run the Worker locally
 npm run cf:deploy   # build and publish to elyziuma.xyz
 ```
 
-The Worker has no variables or secrets of its own: values from `.env.local` are baked in at build time, so check that file before deploying. Pushing to GitHub does not deploy the site.
+The Worker has no variables or secrets of its own: values from `.env.local` are baked in at build time, so check that file before deploying.
 
 ---
 

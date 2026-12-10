@@ -2,27 +2,9 @@
 
 import { useState } from "react";
 import { Coins, Plus, Save } from "lucide-react";
+import { formatDuration } from "@/lib/staking/format";
 import type { StakingLimits, StakingTier } from "./admin-data";
 import { CardHeading, Field, Panel, Switch } from "./admin-ui";
-
-function pluralizeDuration(value: number, unit: string) {
-  return `${value} ${unit}${value === 1 ? "" : "s"}`;
-}
-
-export function formatStakingDuration(seconds: number) {
-  if (seconds >= 86_400 && seconds % 86_400 === 0) {
-    return pluralizeDuration(seconds / 86_400, "day");
-  }
-  if (seconds >= 3_600 && seconds % 3_600 === 0) {
-    return pluralizeDuration(seconds / 3_600, "hour");
-  }
-  if (seconds >= 60 && seconds % 60 === 0) {
-    return pluralizeDuration(seconds / 60, "minute");
-  }
-  if (seconds >= 86_400) return `${(seconds / 86_400).toFixed(1)} days`;
-  if (seconds >= 3_600) return `${(seconds / 3_600).toFixed(1)} hours`;
-  return pluralizeDuration(Math.round(seconds), "second");
-}
 
 function durationFromInputs(days: string, minutes: string) {
   const dayCount = Number(days);
@@ -36,7 +18,7 @@ function durationError(duration: number, limits: StakingLimits) {
   return !Number.isInteger(duration) ||
     duration < limits.minDuration ||
     duration > limits.maxDuration
-    ? `Use ${formatStakingDuration(limits.minDuration)} to ${formatStakingDuration(limits.maxDuration)}.`
+    ? `Use ${formatDuration(limits.minDuration)} to ${formatDuration(limits.maxDuration)}.`
     : null;
 }
 
@@ -118,7 +100,7 @@ function StakingPeriodRow({
         <p className="text-xs font-semibold text-paper">
           Period {tier.id + 1}
           <span className="ml-2 font-mono text-[10px] font-normal text-paper-mute">
-            {formatStakingDuration(tier.duration)}
+            {formatDuration(tier.duration)}
           </span>
         </p>
         <label className="flex items-center gap-2 text-[10px] text-paper-mute">
@@ -159,7 +141,7 @@ function StakingPeriodRow({
         </p>
       ) : Number.isFinite(duration) && duration > 0 ? (
         <p className="mt-2 text-[10px] text-paper-mute">
-          Locks for {formatStakingDuration(duration)}
+          Locks for {formatDuration(duration)}
         </p>
       ) : null}
     </div>
