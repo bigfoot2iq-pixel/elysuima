@@ -61,3 +61,8 @@ next-env.d.ts
 # runtime faucet cooldown records
 /data/faucet-claims.json
 /data/faucet-claims.json.*.tmp
+
+# cloudflare / opennext
+/.open-next/
+/.wrangler/
+.dev.vars*

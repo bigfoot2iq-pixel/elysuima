@@ -317,6 +317,20 @@ Both are npm-10 compatible: older npm versions ignore the fields and behave as b
 
 ---
 
+## Deploy the website
+
+The site runs on the Cloudflare Worker `elyziuma` through OpenNext (`wrangler.jsonc`, `open-next.config.ts`). It needs Node 22.19+ and npm 11.
+
+```bash
+npm ci
+npm run cf:preview  # build and run the Worker locally
+npm run cf:deploy   # build and publish to elyziuma.xyz
+```
+
+The Worker has no variables or secrets of its own: values from `.env.local` are baked in at build time, so check that file before deploying. Pushing to GitHub does not deploy the site.
+
+---
+
 ## Deploy contracts
 
 On Windows, use the Foundry binary explicitly if `forge` resolves to Atlassian Forge:
@@ -341,7 +355,7 @@ cd contracts
 export DEPLOYER_PRIVATE_KEY=0x...
 export NFT_ADDRESS=0x...                         # ElyziumaNFT on the same chain
 export FEE_RECIPIENT=0x...                       # receives withdrawn HYPE fees
-export ELYSIUM_RPC_URL=https://testnet-rpc.elysium.kinetiq.xyz # mainnet: https://rpc.elyspump.com
+export ELYSIUM_RPC_URL=https://testnet-rpc.elysium.kinetiq.xyz # mainnet: https://rpc.elysium.kinetiq.xyz
 export FOUNDRY_PROFILE=claim                     # compile for Elysium's Paris EVM
 
 forge script script/Deploy.s.sol:Deploy \

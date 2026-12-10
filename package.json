@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "cf:build": "opennextjs-cloudflare build",
+    "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy"
   },
   "dependencies": {
     "@openzeppelin/contracts": "^5.6.1",
@@ -28,20 +31,24 @@
     "wagmi": "^2.19.5"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "1.20.19",
     "@tailwindcss/turbopack": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.4.2",
+    "eslint-config-next": "16.4.6",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "4.173.0"
   },
   "allowScripts": {
     "bufferutil": true,
     "utf-8-validate": true,
     "keccak": true,
-    "unrs-resolver": true
+    "unrs-resolver": true,
+    "esbuild": true,
+    "workerd": true
   },
   "overrides": {
     "use-sync-external-store": "^1.7.0"

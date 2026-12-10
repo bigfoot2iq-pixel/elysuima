@@ -16,7 +16,7 @@ export const CLAIM_ADDRESS = (process.env.NEXT_PUBLIC_CLAIM_ADDRESS ??
 export const TOKEN_ADDRESS = (process.env.NEXT_PUBLIC_TOKEN_ADDRESS ??
   ZERO_ADDRESS) as Address;
 
-export const STAKING_ADDRESS = (process.env.NEXT_PUBLIC_STAKING_ADDRESS ??
+export const STAKING_ADDRESS = (process.env.NEXT_PUBLIC_STAKING_ADDRESS ||
   ZERO_ADDRESS) as Address;
 
 /** False until a staking contract address is set at build time. */
