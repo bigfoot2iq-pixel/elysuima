@@ -32,3 +32,14 @@ export function collectionImageUrl(tokenId: bigint | number) {
   const id = typeof tokenId === "bigint" ? tokenId.toString() : String(tokenId);
   return `https://gateway.pinata.cloud/ipfs/${COLLECTION_ART_CID}/${id}.png`;
 }
+
+/** CDN origin that serves square `{tokenId}.webp` thumbnails. */
+const COLLECTION_THUMBS_URL = (
+  process.env.NEXT_PUBLIC_COLLECTION_THUMBS_URL || "https://cdn.elyziuma.xyz"
+).replace(/\/$/, "");
+
+/** Small thumbnail for grids, much lighter than the pinned PNG artwork. */
+export function collectionThumbUrl(tokenId: bigint | number) {
+  const id = typeof tokenId === "bigint" ? tokenId.toString() : String(tokenId);
+  return `${COLLECTION_THUMBS_URL}/${id}.webp?v=1`;
+}

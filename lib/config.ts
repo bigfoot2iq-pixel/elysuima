@@ -16,6 +16,16 @@ export const CLAIM_ADDRESS = (process.env.NEXT_PUBLIC_CLAIM_ADDRESS ??
 export const TOKEN_ADDRESS = (process.env.NEXT_PUBLIC_TOKEN_ADDRESS ??
   ZERO_ADDRESS) as Address;
 
+export const STAKING_ADDRESS = (process.env.NEXT_PUBLIC_STAKING_ADDRESS ??
+  ZERO_ADDRESS) as Address;
+
+/** False until a staking contract address is set at build time. */
+export const IS_STAKING_CONFIGURED =
+  STAKING_ADDRESS.toLowerCase() !== ZERO_ADDRESS;
+
+/** The chain the staking contract lives on. */
+export const STAKING_CHAIN_ID = getDefaultChainId();
+
 /**
  * The chain the claim contracts live on. The launchpad and collection can point
  * at a different Elysium network, so the claim console pins its reads and
@@ -70,6 +80,8 @@ export const LINKS = {
   docs: "https://elysium.kinetiq.xyz/docs",
   x: "https://x.com/Elyziumaa",
   kalos: "https://www.kalos.fun/collections/elyziuma",
+  dexscreener:
+    "https://dexscreener.com/elysium/0xa4694aab0e85ff80f1569400781361d76d485576bcf4866cdc7c22c02aeadd60",
 } as const;
 
 export function explorerAddress(address: string) {

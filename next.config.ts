@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/bridge",
-        destination: "/faucet",
+        destination: "https://elyspump.com",
         permanent: true,
       },
     ];

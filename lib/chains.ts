@@ -57,10 +57,10 @@ export const ELYSIUM_CHAINS: Record<ElysiumChainId, ElysiumChainInfo> = {
     label: "Mainnet",
     testnet: false,
     nativeCurrency: { name: "HYPE", symbol: "HYPE", decimals: 18 },
-    rpcUrl: "https://rpc.elyspump.com",
-    explorerUrl: "https://scan.elyspump.com",
-    explorerAddressPath: "#/address",
-    explorerTxPath: "#/tx",
+    rpcUrl: "https://rpc.elysium.kinetiq.xyz",
+    explorerUrl: "https://elysium.kinetiq.xyz/explorer",
+    explorerAddressPath: "address",
+    explorerTxPath: "transaction",
     multicall3: MULTICALL3,
   },
 };
@@ -135,7 +135,7 @@ export const elysium = defineChain({
   contracts: { multicall3: { address: ELYSIUM_CHAINS[99901].multicall3 } },
   blockExplorers: {
     default: {
-      name: "ElysScan",
+      name: "Elysium Explorer",
       url: getChainExplorerUrl(99901),
     },
   },
