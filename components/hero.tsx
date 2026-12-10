@@ -1,13 +1,15 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowUpRight, Sparkles } from "lucide-react";
+import { getDefaultChainId, getElysiumChain } from "@/lib/chains";
 import { LINKS } from "@/lib/config";
 import { MASCOTS, getMascot, HERO_MASCOT_ID, MASCOT_GLOWS } from "@/lib/mascots";
 import { NetworkBadge } from "./network-badge";
 
+const chain = getElysiumChain(getDefaultChainId());
+
 const FACTS: { label?: string; value: string }[] = [
   { label: "Collection", value: "2,222 pieces" },
-  { label: "Minted on", value: "Elysium testnet" },
+  { label: "Minted on", value: chain.name },
   { value: "ERC-721" },
 ];
 
@@ -75,13 +77,18 @@ export function Hero() {
               rel="noreferrer"
               className="btn-ink"
             >
-              Get Your Elyziuma
+              Get Your Elyziuma NFT
               <ArrowUpRight className="size-4" />
             </a>
-            <Link href="/faucet" className="btn-ink-ghost">
-              Get testnet HYPE
-              <ArrowRight className="size-3.5" />
-            </Link>
+            <a
+              href={LINKS.dexscreener}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-ink"
+            >
+              Get Your Elyziuma Token
+              <ArrowUpRight className="size-4" />
+            </a>
           </div>
 
           <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-paper/[0.07] pt-5">
@@ -164,13 +171,15 @@ export function Hero() {
                     {mascot.title} · {mascot.role}
                   </p>
                 </div>
-                <Link
-                  href="/launchpad"
+                <a
+                  href={LINKS.kalos}
+                  target="_blank"
+                  rel="noreferrer"
                   aria-label={`Mint ${mascot.name} in the Elyziuma collection`}
                   className="flex size-10 shrink-0 items-center justify-center rounded-2xl border border-brand/25 bg-brand/10 text-brand transition hover:bg-brand hover:text-ink"
                 >
                   <Sparkles className="size-4" />
-                </Link>
+                </a>
               </figcaption>
             </figure>
 

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { LINKS } from "@/lib/config";
 
@@ -32,10 +31,15 @@ export function ClosingCta() {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Link href="/launchpad" className="btn-ink">
+            <a
+              href={LINKS.kalos}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-ink"
+            >
               Mint the collection
               <ArrowRight className="size-4" />
-            </Link>
+            </a>
             <a
               href={LINKS.x}
               target="_blank"
