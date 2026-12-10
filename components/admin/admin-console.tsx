@@ -15,11 +15,13 @@ import { sameAddress } from "./admin-utils";
 import { ClaimSection } from "./claim-section";
 import { CollectionSection } from "./collection-section";
 import { OwnershipSection } from "./ownership-section";
+import { StakingSection } from "./staking-section";
 
 const SECTIONS = [
   { id: "collection", index: "01", label: "NFT Collection" },
   { id: "ownership", index: "02", label: "Ownership" },
   { id: "claim", index: "03", label: "Claim & rewards" },
+  { id: "staking", index: "04", label: "Staking" },
 ] as const;
 
 const dotStyles: Record<Tone, string> = {
@@ -80,6 +82,7 @@ function AdminConsoleContent({ sessionAddress }: { sessionAddress: Address }) {
     collection: isCollectionOwner ? "mint" : "muted",
     ownership: isCollectionOwner ? "danger" : "muted",
     claim: isClaimOwner ? "mint" : "muted",
+    staking: "muted",
   };
 
   return (
@@ -142,6 +145,7 @@ function AdminConsoleContent({ sessionAddress }: { sessionAddress: Address }) {
           <CollectionSection address={address} />
           <OwnershipSection address={address} />
           <ClaimSection address={address} />
+          <StakingSection address={address} />
 
           <div className="flex flex-col gap-3 border-t border-paper/[0.07] pt-6 text-[10px] leading-5 text-paper-mute sm:flex-row sm:items-center sm:justify-between">
             <p>
