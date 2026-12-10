@@ -2,50 +2,37 @@
 
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { useAccount } from "wagmi";
-import { isCheckerAddress } from "@/lib/checker-access";
+import { getDefaultChainId, getElysiumChain } from "@/lib/chains";
 import { LINKS } from "@/lib/config";
 import { TokenMark } from "./token-mark";
 
+const chain = getElysiumChain(getDefaultChainId());
+
 const PRODUCT = [
-  { label: "Launchpad", href: "/launchpad" },
-  { label: "Mint checker", href: "/checker" },
+  { label: "Staking", href: "/staking" },
   { label: "Raffles", href: "/raffles" },
   { label: "Claim", href: "/claim" },
-  { label: "Faucet", href: "/faucet" },
   { label: "Roadmap", href: "/#roadmap" },
   { label: "Our vision", href: "/#vision" },
-  { label: "How it works", href: "/#how-it-works" },
   { label: "FAQ", href: "/#faq" },
 ];
 
 const ELYSIUM = [
   { label: "ElysPump bridge", href: LINKS.elyspump },
   { label: "Boxa bridge", href: LINKS.boxa },
-  { label: "ElysScan", href: LINKS.explorer },
+  { label: "Explorer", href: LINKS.explorer },
   { label: "Docs", href: LINKS.docs },
 ];
 
 const COMPACT_LINKS = [
-  { label: "Launchpad", href: "/launchpad" },
-  { label: "Mint checker", href: "/checker" },
+  { label: "Staking", href: "/staking" },
   { label: "Raffles", href: "/raffles" },
   { label: "Claim", href: "/claim" },
-  { label: "Faucet", href: "/faucet" },
   { label: "X", href: LINKS.x },
   { label: "Docs", href: LINKS.docs },
 ];
 
 export function SiteFooter({ compact = false }: { compact?: boolean }) {
-  const { address } = useAccount();
-  const showChecker = isCheckerAddress(address);
-  const productLinks = showChecker
-    ? PRODUCT
-    : PRODUCT.filter((link) => link.href !== "/checker");
-  const compactLinks = showChecker
-    ? COMPACT_LINKS
-    : COMPACT_LINKS.filter((link) => link.href !== "/checker");
-
   if (compact) {
     return (
       <footer className="relative border-t border-paper/[0.07]">
@@ -57,7 +44,7 @@ export function SiteFooter({ compact = false }: { compact?: boolean }) {
                 ELYZIUMA
               </span>
               <span className="mt-0.5 font-mono text-[8px] uppercase tracking-[0.2em] text-brand/80">
-                raffles · elysium
+                elysium
               </span>
             </span>
           </Link>
@@ -66,7 +53,7 @@ export function SiteFooter({ compact = false }: { compact?: boolean }) {
             aria-label="Footer"
             className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[9px] uppercase tracking-[0.14em] text-paper-mute"
           >
-            {compactLinks.map((link) => (
+            {COMPACT_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
@@ -117,7 +104,7 @@ export function SiteFooter({ compact = false }: { compact?: boolean }) {
             </a>
           </div>
 
-          <FooterColumn title="Product" links={productLinks} />
+          <FooterColumn title="Product" links={PRODUCT} />
           <FooterColumn title="Elysium" links={ELYSIUM} />
 
           <div>
@@ -146,7 +133,7 @@ export function SiteFooter({ compact = false }: { compact?: boolean }) {
               Network
             </p>
             <p className="mt-2 font-mono text-[11px] text-paper-dim">
-              Elysium Testnet
+              {chain.name}
             </p>
           </div>
         </div>
@@ -156,9 +143,10 @@ export function SiteFooter({ compact = false }: { compact?: boolean }) {
             © 2026 Elyziuma. Experimental.
           </p>
           <p className="max-w-xl text-[9px] leading-5 text-paper-mute/80 sm:text-right">
-            Elysium is pre-launch and the chain may be reset. ELYZ and the
-            launchpad collection have no guaranteed value. This is not
-            financial advice.
+            {chain.testnet
+              ? "Elysium testnet may be reset. "
+              : "Elysium is a new network. "}
+            {"ELYZ and the launchpad collection have no guaranteed value. This is not financial advice."}
           </p>
         </div>
       </div>

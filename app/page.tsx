@@ -2,7 +2,6 @@ import { ClosingCta } from "@/components/closing-cta";
 import { Faq } from "@/components/faq";
 import { Hero } from "@/components/hero";
 import { HowItWorks } from "@/components/how-it-works";
-import { LaunchpadTeaser } from "@/components/launchpad/launchpad-teaser";
 import { Origin } from "@/components/origin";
 import { Roadmap } from "@/components/roadmap";
 import { SiteFooter } from "@/components/site-footer";
@@ -19,7 +18,6 @@ export default function Home() {
         <Origin />
         <Roadmap />
         <Vision />
-        <LaunchpadTeaser />
         <StatsStrip />
         <HowItWorks />
         <ClosingCta />

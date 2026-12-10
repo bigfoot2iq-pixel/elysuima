@@ -4,31 +4,21 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
-import { useAccount } from "wagmi";
-import { isCheckerAddress } from "@/lib/checker-access";
 import { cn } from "@/lib/utils";
 import { TokenMark } from "./token-mark";
 import { WalletButton } from "./wallet-button";
 import { XAccountLink } from "./x-account-link";
 
 const NAV = [
-  { label: "Launchpad", href: "/launchpad" },
-  { label: "Checker", href: "/checker" },
-  { label: "Raffles", href: "/raffles" },
+  { label: "Staking", href: "/staking" },
   { label: "Claim", href: "/claim" },
-  { label: "Faucet", href: "/faucet" },
   { label: "Roadmap", href: "/#roadmap" },
-  { label: "How it works", href: "/#how-it-works" },
   { label: "FAQ", href: "/#faq" },
 ];
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const { address } = useAccount();
-  const navItems = isCheckerAddress(address)
-    ? NAV
-    : NAV.filter((item) => item.href !== "/checker");
 
   return (
     <header className="sticky top-0 z-50 border-b border-paper/[0.07] bg-ink/70 backdrop-blur-xl">
@@ -50,7 +40,7 @@ export function SiteHeader() {
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
-          {navItems.map((item) => {
+          {NAV.map((item) => {
             const active =
               item.href === pathname ||
               (item.href.startsWith("/") &&
@@ -98,7 +88,7 @@ export function SiteHeader() {
         )}
       >
         <div className="space-y-1 px-5 py-5">
-          {navItems.map((item) => (
+          {NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
