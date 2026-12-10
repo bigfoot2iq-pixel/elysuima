@@ -515,6 +515,12 @@ Errors include `NOT_CONFIGURED`, `COOLDOWN`, `FAUCET_EMPTY`, `FAUCET_UNAVAILABLE
 
 Reads the claim contract and reports whether claims are paused, whether the contract is funded for the outstanding NFT + community pools, the current community fee, the fee recipient, and accrued fees. Useful after deployment or a refill.
 
+### `GET /api/admin/staking/snapshot`
+
+Owner session only. Returns the current NFTs per wallet, staked in each period and held without staking, with every value read at one block. It backs the wallet table at `/admin/wallets` and the CSV downloads. The counts are checked against the contracts' `totalStaked` and `totalSupply`; on a mismatch the route returns `503 SNAPSHOT_FAILED` instead of a partial snapshot. No history is stored.
+
+A stake records its period's id, not its length, so if the owner edits a period's length, existing stakes in it are listed under the new length.
+
 ### `GET /api/launchpad/config`
 
 Returns the public launchpad settings, including the chain info and a `configured` flag. No secrets are exposed.

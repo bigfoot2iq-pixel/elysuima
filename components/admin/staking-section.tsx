@@ -51,6 +51,7 @@ import {
 import { sameAddress, txError } from "./admin-utils";
 import { ReturnStakedNftForm } from "./return-staked-nft-form";
 import { StakingPeriodsPanel } from "./staking-periods";
+import { WalletSnapshotPanel } from "./wallet-snapshot-panel";
 
 const stakingChain = getElysiumChain(STAKING_CHAIN_ID);
 
@@ -305,6 +306,8 @@ export function StakingSection({ address }: { address?: Address }) {
                 View on the explorer
               </a>
             </Panel>
+
+            <WalletSnapshotPanel />
           </>
         ) : (
           <Notice
