@@ -6,10 +6,14 @@ import { getAddress, isAddress, type Address } from "viem";
 import { claimAbi, tokenAbi } from "@/lib/abis";
 import { elyziumaNftAbi } from "@/lib/collection/abis";
 import { COLLECTION_CHAIN_ID } from "@/lib/collection/config";
+import { stakingAbi } from "@/lib/staking/abis";
 import {
   CLAIM_ADDRESS,
   CLAIM_CHAIN_ID,
   IS_CONFIGURED,
+  IS_STAKING_CONFIGURED,
+  STAKING_ADDRESS,
+  STAKING_CHAIN_ID,
   TOKEN_ADDRESS,
   TOKEN_FALLBACK,
 } from "@/lib/config";
@@ -281,6 +285,105 @@ export function useClaimData(options: PollOptions = {}) {
       maxBatchResult?.status === "success"
         ? (maxBatchResult.result as bigint)
         : undefined,
+  };
+}
+
+export type StakingTier = {
+  id: number;
+  duration: number;
+  active: boolean;
+};
+
+export type StakingLimits = {
+  maxTiers: number;
+  minDuration: number;
+  maxDuration: number;
+};
+
+type StakingReadFunction =
+  | "owner"
+  | "paused"
+  | "emergencyExit"
+  | "totalStaked"
+  | "getTiers"
+  | "MAX_TIERS"
+  | "MIN_DURATION"
+  | "MAX_DURATION";
+
+function stakingRead<const TFunctionName extends StakingReadFunction>(
+  functionName: TFunctionName,
+) {
+  return {
+    address: STAKING_ADDRESS,
+    abi: stakingAbi,
+    functionName,
+    chainId: STAKING_CHAIN_ID,
+  } as const;
+}
+
+function successfulRead<T>(
+  result: { status: "success" | "failure"; result?: T } | undefined,
+) {
+  return result?.status === "success" ? result.result : undefined;
+}
+
+export function useStakingData() {
+  const query = useReadContracts({
+    contracts: [
+      stakingRead("owner"),
+      stakingRead("paused"),
+      stakingRead("emergencyExit"),
+      stakingRead("totalStaked"),
+      stakingRead("getTiers"),
+      stakingRead("MAX_TIERS"),
+      stakingRead("MIN_DURATION"),
+      stakingRead("MAX_DURATION"),
+    ],
+    allowFailure: true,
+    query: {
+      enabled: IS_STAKING_CONFIGURED,
+      refetchInterval: 20_000,
+    },
+  });
+
+  const [
+    ownerResult,
+    pausedResult,
+    emergencyExitResult,
+    totalStakedResult,
+    tiersResult,
+    maxTiersResult,
+    minDurationResult,
+    maxDurationResult,
+  ] = query.data ?? [];
+
+  const tiers = (
+    successfulRead<readonly { duration: number; active: boolean }[]>(
+      tiersResult,
+    ) ?? []
+  ).map((tier, id) => ({
+    id,
+    duration: Number(tier.duration),
+    active: tier.active,
+  }));
+
+  const limits: StakingLimits = {
+    maxTiers: Number(successfulRead<bigint>(maxTiersResult) ?? 8n),
+    minDuration: Number(successfulRead<bigint>(minDurationResult) ?? 3_600n),
+    maxDuration: Number(
+      successfulRead<bigint>(maxDurationResult) ?? 31_536_000n,
+    ),
+  };
+
+  return {
+    loaded: query.data !== undefined,
+    refetch: query.refetch,
+    owner: successfulRead<Address>(ownerResult),
+    paused: successfulRead<boolean>(pausedResult) ?? false,
+    emergencyExit: successfulRead<boolean>(emergencyExitResult) ?? false,
+    totalStaked: successfulRead<bigint>(totalStakedResult),
+    tiers: tiers satisfies StakingTier[],
+    limits,
   };
 }
 

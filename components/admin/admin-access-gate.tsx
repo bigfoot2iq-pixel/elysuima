@@ -6,7 +6,6 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useAccountModal, useConnectModal } from "@rainbow-me/rainbowkit";
 import {
   ArrowLeft,
-  ArrowUpRight,
   Check,
   Loader2,
   LockKeyhole,
@@ -274,13 +273,6 @@ export function AdminAccessGate({ ownerAddress }: { ownerAddress: Address }) {
             <Link href="/" className="btn-ghost h-11 px-5">
               <ArrowLeft className="size-3.5" />
               Back to site
-            </Link>
-            <Link
-              href="/launchpad"
-              className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-paper-mute transition hover:text-brand"
-            >
-              View launchpad
-              <ArrowUpRight className="size-3" />
             </Link>
           </div>
         </div>
