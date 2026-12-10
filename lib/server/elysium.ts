@@ -1,7 +1,12 @@
 import { createPublicClient, http, type Address } from "viem";
 import { claimAbi, tokenAbi } from "@/lib/abis";
 import { getChainRpcUrl, getElysiumViemChain } from "@/lib/chains";
-import { CLAIM_ADDRESS, CLAIM_CHAIN_ID, TOKEN_ADDRESS } from "@/lib/config";
+import {
+  CLAIM_ADDRESS,
+  CLAIM_CHAIN_ID,
+  STAKING_CHAIN_ID,
+  TOKEN_ADDRESS,
+} from "@/lib/config";
 import { getLaunchpadConfig } from "./launchpad-config";
 
 type ServerClient = ReturnType<typeof createPublicClient>;
@@ -20,7 +25,6 @@ function getClient(chainId: number, rpcUrl: string): ServerClient {
         transport: http(rpcUrl, {
           timeout: 8_000,
           retryCount: 1,
-          batch: true,
         }),
       }),
     };
@@ -50,6 +54,17 @@ export async function getClaimClient(): Promise<ServerClient> {
       : getChainRpcUrl(CLAIM_CHAIN_ID);
 
   return getClient(CLAIM_CHAIN_ID, rpcUrl);
+}
+
+/** Staking reads are pinned to `STAKING_CHAIN_ID`, like claim reads. */
+export async function getStakingClient(): Promise<ServerClient> {
+  const config = await getLaunchpadConfig();
+  const rpcUrl =
+    config.chainId === STAKING_CHAIN_ID
+      ? config.rpcUrl
+      : getChainRpcUrl(STAKING_CHAIN_ID);
+
+  return getClient(STAKING_CHAIN_ID, rpcUrl);
 }
 
 export type ClaimState = {
